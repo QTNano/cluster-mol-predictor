@@ -1,0 +1,42 @@
+#!/bin/sh
+#PBS -N pca_score
+#PBS -q Q20cshort
+#PBS -l nodes=1:ppn=20
+#PBS -l walltime=1:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+#python3 adspt.py plot lmbtrE rfr test --out lmbtrRF
+
+# Build external lmbtrE
+#python3 routines/build_external_lmbtrE.py lmbtrEExt lmbtrE settings/lmbtrE.json lmbtrE/descriptor.bin
+
+# Copy RFRs for Ext
+#cp lmbtrE/trained_rfr.bin lmbtrEExt/
+#cp lmbtrE/trained_scaler.bin lmbtrEExt/
+
+# Predict external
+#python3 routines/testExt.py lmbtrEExt rfr Ext_lmbtrE
+
+#python3 adspt.py treat shap Hypo/cutcm9 --folders Hypo/cutcm9 HypoExt/cutcm9
+#python3 adspt.py treat shap Hypo/bonds9 --folders Hypo/bonds9 HypoExt/bonds9
+
+#python3 adspt.py treat shap Hypo/Combos/a --folders Hypo/Combos/a HypoExt/Combos/a
+#python3 adspt.py treat shap Hypo/Combos/b --folders Hypo/Combos/b HypoExt/Combos/b
+#python3 adspt.py treat shap Hypo/Combos/c --folders Hypo/Combos/c HypoExt/Combos/c
+
+#du -sh Results
+#du -sh Hypo
+#du -sh HypoExt
+#du -sh .
+#du -sh /home/lucasbernardes
+
+#cp Results/Val_lmbtr/concat/pca_model.joblib External/Cu13_Built/
+#cp Results/Val_lmbtr/concat/trained_prePCA_scaler.bin External/Cu13_Built/
+
+python3 pca_scores.py
+

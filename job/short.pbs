@@ -1,0 +1,19 @@
+#!/bin/sh
+#PBS -N plot
+#PBS -q shortq
+#PBS -l nodes=1:ppn=4
+#PBS -l walltime=1:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+
+#python3 0_batch.py '' 1 31
+
+python3 3_Get_Results.py cutcm/i9/ linear cutcm_Linear9
+python3 3_Get_Results.py cutcm/i18/ linear cutcm_Linear18
+
+

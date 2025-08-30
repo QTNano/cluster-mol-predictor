@@ -1,0 +1,30 @@
+#!/bin/sh
+#PBS -N cp
+#PBS -q local8
+#PBS -l nodes=la04:ppn=8
+#PBS -l walltime=120:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+python3 adspt.py train ridge Results/Val_lmbtr/k2/train_features.csv Results/Val_lmbtr/k2/train_features.csv Results/Val_lmbtr/k2 --scaledata
+python3 adspt.py predict Results/Val_lmbtr/k2/trained_ridge.bin Results/Val_lmbtr/k2/test_features.csv Results/Val_lmbtr/k2/trained_scaler.bin Results/Val_lmbtr/k2
+python3 adspt.py plot Results/Val_lmbtr/k2 ridge dual --out k2_DUAL
+python3 adspt.py plot Results/Val_lmbtr/k2 ridge single --out k2_TEST
+
+python3 adspt.py train ridge Results/Val_lmbtr/k3/train_features.csv Results/Val_lmbtr/k3/train_features.csv Results/Val_lmbtr/k3 --scaledata
+python3 adspt.py predict Results/Val_lmbtr/k3/trained_ridge.bin Results/Val_lmbtr/k3/test_features.csv Results/Val_lmbtr/k3/trained_scaler.bin Results/Val_lmbtr/k3
+python3 adspt.py plot Results/Val_lmbtr/k3 ridge dual --out k3_DUAL 
+python3 adspt.py plot Results/Val_lmbtr/k3 ridge single --out k3_TEST
+
+
+
+#python3 adspt.py treat concat val_lmbtr/k2 --out2 val_lmbtr/k3
+#python3 adspt.py treat pca_treat val_lmbtr/Concat --scaledata
+
+#python3 0_validate_pipeline_CM.py cutcm val_cutcm/ds_settings.json val_cutcm/descriptor.bin val_cutcm/trained_rfr.bin rfr val_cutcm/trained_scaler.bin
+#python3 0_validate_pipeline_LMBTR.py lmbtr_concat settings/lmbtr_concat.json x val_lmbtr/concat/trained_rfr.bin rfr x
+#python3 0_validate_pipeline_mindists.py

@@ -1,0 +1,13 @@
+{
+    "site_metric": "site_size",
+    "metric_value": 6,
+    "n_max": 3,
+    "l_max": 6,
+    "sigma": 3,
+    "r_cut": 6,
+    "points": [
+        "molC",
+        "siteC"
+    ],
+    "periodic": false
+}

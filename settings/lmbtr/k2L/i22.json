@@ -1,0 +1,23 @@
+{
+    "included_atoms": "local",
+    "points": [
+        "molC"
+    ],
+    "site_size": 1,
+    "geometry": {
+        "function": "distance"
+    },
+    "grid": {
+        "min": 0,
+        "max": 16,
+        "sigma": 0.05,
+        "n": 100
+    },
+    "weighting": {
+        "function": "exp",
+        "scale": 0.5,
+        "threshold": 0.01
+    },
+    "normalization": "l2",
+    "periodic": "false"
+}

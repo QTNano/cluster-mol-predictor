@@ -1,0 +1,28 @@
+{
+    "train_size": 0.9,
+    "trials": 100,
+
+    "n_estimators": {
+        "type": "int",
+        "fixed": null,
+        "start":20,
+        "stop":200,
+        "step": null
+    },
+    "max_depth": {
+        "type": "int",
+        "fixed": null,
+        "start":10,
+        "stop":150,
+        "step": null
+    },
+    "max_features": {
+        "type": "float",
+        "fixed": 1.0,
+        "start": 1.0, 
+        "stop":1.0,
+        "step": null
+    } 
+}
+
+

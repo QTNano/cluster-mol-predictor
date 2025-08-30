@@ -1,0 +1,42 @@
+{
+    "train_size": 0.9,
+    "trials": 50,
+
+    "n_estimators": {
+        "type": "int",
+        "fixed": null,
+        "start":20,
+        "stop":500,
+        "step": null
+    },
+    "max_depth": {
+        "type": "int",
+        "fixed": null,
+        "start":10,
+        "stop":120,
+        "step": null
+    },
+    "max_features": {
+        "type": "float",
+        "fixed": 1.0,
+        "start": null, 
+        "stop": null,
+        "step": null
+    },
+    "min_samples_split": {
+        "type": "int",
+        "fixed": null,
+        "start": 2, 
+        "stop": 20,
+        "step": null
+    },
+    "min_samples_leaf": {
+        "type": "int",
+        "fixed": null,
+        "start": 1, 
+        "stop": 20,
+        "step": null
+    }   
+}
+
+

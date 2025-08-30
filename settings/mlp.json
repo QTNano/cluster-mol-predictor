@@ -1,0 +1,17 @@
+{
+    "network": {
+        "hidden_layers": [1024, 256, 64, 8],
+        "activation_fn": "ReLU"
+    },
+    "optimization": {
+        "optimizer": "Adam",
+        "optim_params": {
+            "lr": 0.001
+        }
+    },
+    "training": {
+        "train_size": 0.8,
+        "epochs": 500,
+        "batch_size": 10000
+    }
+}

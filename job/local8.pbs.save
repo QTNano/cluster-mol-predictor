@@ -1,0 +1,29 @@
+#!/bin/sh
+#PBS -N ridge
+#PBS -q local8
+#PBS -l nodes=la04:ppn=8
+#PBS -l walltime=120:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+cp -r Results/Val_lmbtr/concat Results/Val_lmbtr/concat3
+
+#python3 adspt.py train 
+
+#python3 0_train_test_pca.py val_lmbtr/concat/ ridge settings/ridge.json
+#python3 0_train_test.py val_lmbtr/concat ridge settings/ridge.json RIDGE
+
+python3 adspt.py train ridge 
+
+
+#python3 adspt.py treat concat val_lmbtr/k2 --out2 val_lmbtr/k3
+#python3 adspt.py treat pca_treat val_lmbtr/Concat --scaledata
+
+
+#python3 0_validate_pipeline_CM.py cutcm val_cutcm/ds_settings.json val_cutcm/descriptor.bin val_cutcm/trained_rfr.bin rfr val_cutcm/trained_scaler.bin
+#python3 0_validate_pipeline_LMBTR.py lmbtr_concat settings/lmbtr_concat.json x val_lmbtr/concat/trained_rfr.bin rfr x
+#python3 0_validate_pipeline_mindists.py

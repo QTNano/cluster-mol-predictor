@@ -1,0 +1,14 @@
+{
+    "train_size": 0.9,
+    "trials": 100,
+
+    "alpha": {
+        "type": "float",
+        "fixed": null,
+        "start":1,
+        "stop":1000,
+        "step": null
+    },
+}
+
+

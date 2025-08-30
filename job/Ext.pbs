@@ -1,0 +1,61 @@
+#!/bin/sh
+#PBS -N plot
+#PBS -q workq
+#PBS -l nodes=1:ppn=20
+#PBS -l walltime=48:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+#python3 routines/build_external.py HypoExt/electronic electronic X
+#python3 routines/build_external.py HypoExt/bonds9 bonds X
+#python3 routines/build_external.py HypoExt/cutcm9 cutcm Hypo/cutcm9/descriptor.bin
+
+# Create concatenations for Ext
+#python3 adspt.py treat concat HypoExt/electronic --folders HypoExt/cutcm9
+#mv Concatenated HypoExt/Combos/a
+#python3 adspt.py treat concat HypoExt/bonds9 --folders HypoExt/cutcm9
+#mv Concatenated HypoExt/Combos/b
+#python3 adspt.py treat concat HypoExt/electronic --folders HypoExt/bonds9 HypoExt/cutcm9
+#mv Concatenated HypoExt/Combos/c
+
+# Copy RFRs & scalers for Ext
+#cp Hypo/cutcm9/trained_rfr.bin HypoExt/cutcm9
+#cp Hypo/cutcm9/trained_scaler.bin HypoExt/cutcm9
+
+#cp Hypo/bonds9/trained_rfr.bin HypoExt/bonds9
+#cp Hypo/bonds9/trained_scaler.bin HypoExt/bonds9
+
+#cp Hypo/Combos/a/trained_rfr.bin HypoExt/Combos/a
+#cp Hypo/Combos/a/trained_scaler.bin HypoExt/Combos/a
+
+#cp Hypo/Combos/b/trained_rfr.bin HypoExt/Combos/b
+#cp Hypo/Combos/b/trained_scaler.bin HypoExt/Combos/b
+
+#cp Hypo/Combos/c/trained_rfr.bin HypoExt/Combos/c
+#cp Hypo/Combos/c/trained_scaler.bin HypoExt/Combos/c
+
+# Predict external
+#python3 routines/testExt.py HypoExt/cutcm9 rfr Ext_cutcm9
+#python3 routines/testExt.py HypoExt/bonds9 rfr Ext_bonds9
+#python3 routines/testExt.py HypoExt/Combos/a rfr Ext_A
+#python3 routines/testExt.py HypoExt/Combos/b rfr Ext_B
+#python3 routines/testExt.py HypoExt/Combos/c rfr Ext_C
+
+# Concat build dataset files
+#python3 adspt.py treat concat Hypo/electronic --folders Hypo/lmbtrPCA
+#mv Concatenated Hypo/Combos/d
+
+#python3 adspt.py treat concat Hypo/bonds9 --folders Hypo/lmbtrPCA
+#mv Concatenated Hypo/Combos/e
+
+#python3 adspt.py treat concat Hypo/electronic --folders Hypo/bonds9 Hypo/lmbtrPCA
+#mv Concatenated Hypo/Combos/f
+
+
+
+
+

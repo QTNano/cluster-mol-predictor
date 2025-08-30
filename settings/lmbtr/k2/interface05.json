@@ -1,0 +1,11 @@
+{
+    "points": ["inter"],
+    "site_size": 4,
+    "included_atoms": "local",
+    "geometry": {"function": "inverse_distance"},
+    "grid": {"min": 0, "max": 1.4, "sigma": 0.05, "n": 100},
+    "weighting": {"function": "unity"}, 
+    "normalization": "l2",
+    "periodic": "false"
+    
+}

@@ -1,0 +1,21 @@
+#!/bin/sh
+#PBS -N optCM
+#PBS -q local16
+#PBS -l nodes=1:ppn=16
+#PBS -l walltime=120:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+
+source activate adspt
+
+#python3 DistOrientation-Dataset.py
+#python3 0_single_full.py cutcm_pauling settings/cutcm/i8.json rfr settings/rfr.json pauling/t0 pauling
+
+#python3 3_Get_Results.py lmbtrVal/clean rfr lmbtrRFR
+
+#python3 adspt.py optimize ridge lmbtrVal/Concat/train_features.csv lmbtrVal/Concat/train_property.csv --hppath settings/opt_ridge.json
+python3 adspt.py optimize rfr settings/opt_rfr.json val_cutcm/train_features.csv val_cutcm/train_property.csv
+

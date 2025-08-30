@@ -1,0 +1,18 @@
+{
+    "geometry": {
+        "function": "distance"
+    },
+    "grid": {
+        "min": 0,
+        "max": 12,
+        "sigma": 0.05,
+        "n": 200
+    },
+    "weighting": {
+        "function": "exp",
+        "scale": 0.2,
+        "threshold": 1e-3
+    },
+    "normalization": "l2",
+    "periodic": "false"
+}

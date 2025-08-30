@@ -1,0 +1,6 @@
+{
+    "k2_model": "val_lmbtr/k2",
+    "k3_model": "val_lmbtr/k3",
+    "prePCA_scaler": "val_lmbtr/concat/trained_prePCA_scaler.bin",
+    "PCA_model": "val_lmbtr/concat/pca_model.joblib"
+}

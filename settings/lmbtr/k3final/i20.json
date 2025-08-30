@@ -1,0 +1,23 @@
+{
+    "included_atoms": "full",
+    "points": [
+        "molC",
+        "siteC",
+        "inter"
+    ],
+    "site_size": 2,
+    "geometry": {
+        "function": "cosine"
+    },
+    "grid": {
+        "min": -1,
+        "max": 1,
+        "sigma": 0.1,
+        "n": 10
+    },
+    "weighting": {
+        "function": "unity"
+    },
+    "normalization": "l2",
+    "periodic": "false"
+}

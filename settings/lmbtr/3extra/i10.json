@@ -1,0 +1,25 @@
+{
+    "points": [
+        "molC",
+        "clusC",
+        "siteC"
+    ],
+    "site_size": 4,
+    "included_atoms": "full",
+    "geometry": {
+        "function": "distance"
+    },
+    "grid": {
+        "min": 0,
+        "max": 20,
+        "sigma": 0.1,
+        "n": 100
+    },
+    "weighting": {
+        "function": "exp",
+        "scale": 0.1,
+        "threshold": 0.0001
+    },
+    "normalization": "l2",
+    "periodic": "false"
+}

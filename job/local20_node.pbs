@@ -1,0 +1,18 @@
+#!/bin/sh
+#PBS -N MBTR20
+#PBS -q local20
+#PBS -l nodes=lc02:ppn=20
+#PBS -l walltime=96:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+python3 1_concat_feat.py lmbtr/k2SiteL/i113 lmbtr/angleL/i13 lmbtr/Concat/t0
+python3 0_single.py Concat t0
+
+#python3 0_batch_MBTR.py size 0 5
+#python3 1_concat_feat.py lmbtr/k2SiteL/i113 lmbtr/angleL/i13 lmbtr/Concat/t0
+#python3 0_batch.py n50 0 8

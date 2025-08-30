@@ -1,0 +1,21 @@
+#!/bin/sh
+#PBS -N paulingScaled
+#PBS -q local20
+#PBS -l nodes=1:ppn=20
+#PBS -l walltime=96:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+python3 0_train_test.py rfr settings/rfr.json pauling/t0Standard paulingScaled
+
+#python3 0_batch.py angleL 37 53
+
+#python3 0_single_full.py k2SiteL i113
+#python3 0_single_full.py angleL i13
+#python3 1_concat_feat.py lmbtr/k2SiteL/i113 lmbtr/angleL/i13 lmbtr/Concat/t0
+#python3 0_single.py Concat t0
+

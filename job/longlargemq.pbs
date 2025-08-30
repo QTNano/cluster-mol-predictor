@@ -1,0 +1,14 @@
+#!/bin/sh
+#PBS -N k2final
+#PBS -q longlargemq
+#PBS -l nodes=1:ppn=40
+#PBS -l walltime=720:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+
+source activate adspt
+
+python3 0_batch.py k2final 0 239

@@ -1,0 +1,12 @@
+{
+    "points": ["clusC"],
+    "site_size": 4,
+    "included_atoms": "local",
+    "geometry": {"function": "angle"},
+    "grid": {"min": 0, "max": 360, "sigma": 0.1, "n": 360},
+    "weighting": {"function": "unity"}, 
+    "normalization": "l2",
+    "periodic": "false"
+    
+}
+

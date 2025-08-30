@@ -1,0 +1,10 @@
+{
+    "site_metric": "site_size",
+    "metric_value": 12,
+     "r_cut": 3.5,
+     "n_max": 1,
+     "l_max": 4,
+     "sigma": 1.0,
+     "periodic": "false"
+ }
+ 

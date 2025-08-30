@@ -1,0 +1,19 @@
+#!/bin/sh
+#PBS -N ValCu13LMBTR
+#PBS -q local16
+#PBS -l nodes=lc04:ppn=16
+#PBS -l walltime=120:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+#python3 0_batch_MBTR.py size 0 5
+#python3 1_concat_feat.py lmbtr/k2SiteL/i113 lmbtr/angleL/i13 lmbtr/Concat/t0
+#python3 0_batch_MBTR.py resolution 50  70
+#python3 0_single.py Concat t0
+
+python3 script.py Cu13_selected LMBTR
+

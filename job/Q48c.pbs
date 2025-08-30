@@ -1,0 +1,52 @@
+[#!/bin/sh
+#PBS -N PCA_scores
+#PBS -q Q48c
+#PBS -l nodes=1:ppn=48
+#PBS -l walltime=48:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+python3 pca_scores.py
+
+#cp final_lmbtr/concat/trained_rfr.bin final_lmbtr/external
+#cp final_lmbtr/concat/trained_scaler.bin final_lmbtr/external
+#python3 routines/testExt.py final_lmbtr/external rfr rfrRAW
+
+# Build LMBTR from dataset
+#python3 routines/build_data.py final_lmbtr/k2 lmbtr Results/Val_lmbtr/k2/ds_settings.json
+#python3 routines/build_data.py final_lmbtr/k3 lmbtr Results/Val_lmbtr/k3/ds_settings.json
+
+# Concat k2 k3
+#python3 adspt.py treat concat final_lmbtr/k2 --folders final_lmbtr/k3
+
+# Scale, PCA Fit
+#python3 adspt.py treat pca_transform final_lmbtr/concat --scaledata
+
+# Build external
+#python3 routines/build_external.py lmbtr_concat final_lmbtr/external/ds_settings.json
+#python3 pca_reconstruction.py
+
+
+# Copy RFRs for Ext
+#cp lmbtrE/trained_rfr.bin lmbtrEExt/
+#cp lmbtrE/trained_scaler.bin lmbtrEExt/
+
+# Predict external
+#python3 routines/testExt.py lmbtrEExt rfr Ext_lmbtrE
+
+#python3 adspt.py treat shap Hypo/cutcm9 --folders Hypo/cutcm9 HypoExt/cutcm9
+#python3 adspt.py treat shap Hypo/bonds9 --folders Hypo/bonds9 HypoExt/bonds9
+
+#python3 adspt.py treat shap Hypo/Combos/a --folders Hypo/Combos/a HypoExt/Combos/a
+#python3 adspt.py treat shap Hypo/Combos/b --folders Hypo/Combos/b HypoExt/Combos/b
+#python3 adspt.py treat shap Hypo/Combos/c --folders Hypo/Combos/c HypoExt/Combos/c
+
+#du -sh Results
+#du -sh Hypo
+#du -sh HypoExt
+#du -sh .
+#du -sh /home/lucasbernardes

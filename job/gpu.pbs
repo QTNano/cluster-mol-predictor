@@ -1,0 +1,85 @@
+#!/bin/sh
+#PBS -N shap
+#PBS -q gpumediumq
+#PBS -l select=1:ncpus=40:ngpus=0
+#PBS -l walltime=360:00:00
+
+# Make sure any symbolic links are resolved to absolute path
+#export PBS_O_WORKDIR=$(readlink -f $PBS_O_WORKDIR)
+
+cd $PBS_O_WORKDIR
+source activate adspt
+
+#python3 adspt.py optimize rfr settings/opt_rfr.json TEST/train_features.csv TEST/train_property.csv
+
+#python3 routines/build_data.py lmbtrE lmbtrE settings/lmbtrE.json
+#python3 routines/train_test.py lmbtrE rfr settings/rfrHypo.json lmbtrE_RFR
+#python3 adspt.py treat concat Hypo/k2 --folders Hypo/k3
+
+#python3 adspt.py treat pca_transform Concatenated --scaledata
+
+# Simples
+#python3 routines/train_test.py Hypo/electronic rfr settings/rfrHypo.json electronic
+#python3 routines/train_test.py Hypo/bonds9 rfr settings/rfrHypo.json bonds9
+#python3 routines/train_test.py Hypo/cutcm9 rfr settings/rfrHypo.json cutcm9
+
+#python3 routines/train_test.py Hypo/Combos/a rfr settings/rfrHypo.json combosA
+#python3 routines/train_test.py Hypo/Combos/b rfr settings/rfrHypo.json combosB   
+#python3 routines/train_test.py Hypo/Combos/c rfr settings/rfrHypo.json combosC   
+
+# LMBTR
+#python3 routines/train_test.py Hypo/lmbtrPCA rfr settings/rfrHypo.json lmbtrPCA
+#python3 routines/train_test.py Hypo/Combos/d rfr settings/rfrHypo.json combosD   
+#python3 routines/train_test.py Hypo/Combos/e rfr settings/rfrHypo.json combosE   
+#python3 routines/train_test.py Hypo/Combos/f rfr settings/rfrHypo.json combosF   
+
+#python3 adspt.py treat rfr_importance Hypo/cutcm9
+#mv feature_importances_impurity.pdf cutcm9_imp_imp.pdf
+#mv feature_importances_accuracy.pdf cutcm9_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance Hypo/bonds9
+#mv feature_importances_impurity.pdf bonds9_imp_imp.pdf
+#mv feature_importances_accuracy.pdf bonds9_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance Hypo/Combos/a
+#mv feature_importances_impurity.pdf A_imp_imp.pdf
+#mv feature_importances_accuracy.pdf A_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance Hypo/Combos/b
+#mv feature_importances_impurity.pdf B_imp_imp.pdf
+#mv feature_importances_accuracy.pdf B_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance Hypo/Combos/c
+#mv feature_importances_impurity.pdf C_imp_imp.pdf
+#mv feature_importances_accuracy.pdf C_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance HypoExt/cutcm9
+#mv feature_importances_impurity.pdf cutcm9Ext_imp_imp.pdf
+#mv feature_importances_accuracy.pdf cutcm9Ext_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance HypoExt/bonds9
+#mv feature_importances_impurity.pdf bonds9Ext_imp_imp.pdf
+#mv feature_importances_accuracy.pdf bonds9Ext_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance HypoExt/Combos/a
+#mv feature_importances_impurity.pdf AExt_imp_imp.pdf
+#mv feature_importances_accuracy.pdf AExt_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance HypoExt/Combos/b
+#mv feature_importances_impurity.pdf BExt_imp_imp.pdf
+#mv feature_importances_accuracy.pdf BExt_imp_acc.pdf
+
+#python3 adspt.py treat rfr_importance HypoExt/Combos/c
+#mv feature_importances_impurity.pdf CExt_imp_imp.pdf
+#mv feature_importances_accuracy.pdf CExt_imp_acc.pdf
+
+python3 adspt.py treat shap Hypo/cutcm9 --folders Hypo/cutcm9 HypoExt/cutcm9
+python3 adspt.py treat shap Hypo/bonds9 --folders Hypo/bonds9 HypoExt/bonds9
+
+python3 adspt.py treat shap Hypo/Combos/a --folders Hypo/Combos/a HypoExt/Combos/a
+python3 adspt.py treat shap Hypo/Combos/b --folders Hypo/Combos/b HypoExt/Combos/b
+python3 adspt.py treat shap Hypo/Combos/c --folders Hypo/Combos/c HypoExt/Combos/c
+
+
+
+
